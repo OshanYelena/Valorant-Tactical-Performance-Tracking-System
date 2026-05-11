@@ -10,6 +10,103 @@ export type TacticalFocusCategory =
   | 'AIM_POSITIONING' | 'PANIC_CONTROL' | 'TEAMPLAY_AND_TRADING'
   | 'TIMING_DISCIPLINE' | 'MECHANICS'
 
+export type PhaseStatus = 'LOCKED' | 'ACTIVE' | 'COMPLETED'
+export type TaskStatus = 'NOT_STARTED' | 'IN_PROGRESS' | 'COMPLETED' | 'SKIPPED'
+export type TaskDifficulty = 'EASY' | 'MEDIUM' | 'HARD'
+export type TaskCategory =
+  | 'AIM' | 'UTILITY_SAFETY' | 'INFORMATION_GATHERING' | 'POSITIONING'
+  | 'MENTAL' | 'TEAMPLAY' | 'VOD_REVIEW' | 'RANKED_PREP' | 'SOVA_MECHANICS' | 'OODA'
+export type RoutineType =
+  | 'WARMUP' | 'AIM' | 'SOVA_UTILITY' | 'TACTICAL_DECISION'
+  | 'VOD_REVIEW' | 'RANKED_SESSION' | 'FULL_STANDARD' | 'DEEP_TRAINING'
+export type PlanStatus = 'ACTIVE' | 'COMPLETED' | 'SKIPPED'
+
+export interface CoachingPhase {
+  id: string
+  phase_number: number
+  name: string
+  description: string | null
+  focus_areas: string[]
+  required_activities: string[]
+  completion_criteria: string[]
+  status: PhaseStatus
+  created_at: string
+  updated_at: string
+}
+
+export interface TrainingTask {
+  id: string
+  routine_id: string
+  title: string
+  description: string | null
+  category: TaskCategory | null
+  duration_minutes: number
+  difficulty: TaskDifficulty
+  status: TaskStatus
+  reflection_note: string | null
+}
+
+export interface TrainingRoutine {
+  id: string
+  date: string
+  phase_id: string | null
+  routine_type: RoutineType
+  title: string
+  estimated_minutes: number
+  status: TaskStatus
+  notes: string | null
+  created_at: string
+  updated_at: string
+  tasks: TrainingTask[]
+}
+
+export interface TrainingRoutineCreate {
+  date: string
+  phase_id?: string
+  routine_type: RoutineType
+  title: string
+  estimated_minutes?: number
+  notes?: string
+  tasks?: { title: string; description?: string; category?: TaskCategory; duration_minutes?: number; difficulty?: TaskDifficulty }[]
+}
+
+export interface WeeklyTrainingPlan {
+  id: string
+  week_start: string
+  week_end: string
+  main_focus: string | null
+  phase_focus: string | null
+  target_metric: string | null
+  monday_plan: string | null
+  tuesday_plan: string | null
+  wednesday_plan: string | null
+  thursday_plan: string | null
+  friday_plan: string | null
+  saturday_plan: string | null
+  sunday_plan: string | null
+  status: PlanStatus
+  review_notes: string | null
+  created_at: string
+  updated_at: string
+}
+
+export interface TacticalConcept {
+  id: string
+  name: string
+  phase: string | null
+  explanation: string | null
+  example: string | null
+  related_mistakes: string[]
+  practice_task: string | null
+}
+
+export interface TrainingRecommendation {
+  mistake_category: string
+  mistake_label: string
+  recommended_category: string
+  tasks: string[]
+}
+
 export interface DeathBreakdown {
   id: string
   match_id: string
