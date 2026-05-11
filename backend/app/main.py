@@ -1,8 +1,9 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.core.database import engine, Base
+from app.core.database import engine, Base, SessionLocal
 from app.api import matches, analytics, export
+from app.api.coaching import coaching_router, training_router
 import app.models  # ensure all models are registered
 
 app = FastAPI(
@@ -19,14 +20,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Create tables on startup (use Alembic for production migrations)
 @app.on_event("startup")
-def create_tables():
+def startup():
     Base.metadata.create_all(bind=engine)
+    # Seed static data
+    db = SessionLocal()
+    try:
+        from app.services.coaching_service import seed_coaching_phases, seed_tactical_concepts
+        seed_coaching_phases(db)
+        seed_tactical_concepts(db)
+    finally:
+        db.close()
 
 app.include_router(matches.router, prefix="/api")
 app.include_router(analytics.router, prefix="/api")
 app.include_router(export.router, prefix="/api")
+app.include_router(coaching_router, prefix="/api")
+app.include_router(training_router, prefix="/api")
 
 
 @app.get("/health")

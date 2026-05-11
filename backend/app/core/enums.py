@@ -64,6 +64,142 @@ class InsightType(str, enum.Enum):
     AGENT_WEAKNESS = "AGENT_WEAKNESS"
 
 
+# --- Coaching & Training Enums ---
+
+class PhaseStatus(str, enum.Enum):
+    LOCKED = "LOCKED"
+    ACTIVE = "ACTIVE"
+    COMPLETED = "COMPLETED"
+
+
+class RoutineType(str, enum.Enum):
+    WARMUP = "WARMUP"
+    AIM = "AIM"
+    SOVA_UTILITY = "SOVA_UTILITY"
+    TACTICAL_DECISION = "TACTICAL_DECISION"
+    VOD_REVIEW = "VOD_REVIEW"
+    RANKED_SESSION = "RANKED_SESSION"
+    FULL_STANDARD = "FULL_STANDARD"
+    DEEP_TRAINING = "DEEP_TRAINING"
+
+
+class TaskStatus(str, enum.Enum):
+    NOT_STARTED = "NOT_STARTED"
+    IN_PROGRESS = "IN_PROGRESS"
+    COMPLETED = "COMPLETED"
+    SKIPPED = "SKIPPED"
+
+
+class TaskDifficulty(str, enum.Enum):
+    EASY = "EASY"
+    MEDIUM = "MEDIUM"
+    HARD = "HARD"
+
+
+class TaskCategory(str, enum.Enum):
+    AIM = "AIM"
+    UTILITY_SAFETY = "UTILITY_SAFETY"
+    INFORMATION_GATHERING = "INFORMATION_GATHERING"
+    POSITIONING = "POSITIONING"
+    MENTAL = "MENTAL"
+    TEAMPLAY = "TEAMPLAY"
+    VOD_REVIEW = "VOD_REVIEW"
+    RANKED_PREP = "RANKED_PREP"
+    SOVA_MECHANICS = "SOVA_MECHANICS"
+    OODA = "OODA"
+
+
+class PlanStatus(str, enum.Enum):
+    ACTIVE = "ACTIVE"
+    COMPLETED = "COMPLETED"
+    SKIPPED = "SKIPPED"
+
+
+# Maps DeathCategory -> recommended TaskCategory for training
+MISTAKE_TO_TRAINING: dict = {
+    "OVEREXPOSURE": {
+        "category": TaskCategory.POSITIONING,
+        "tasks": [
+            "Angle isolation drill — peek one angle at a time only",
+            "Cover discipline checklist — identify escape route before peeking",
+            "OODA Observe-before-Act drill — no action without prior info",
+        ]
+    },
+    "BAD_POSITIONING": {
+        "category": TaskCategory.POSITIONING,
+        "tasks": [
+            "Cover discipline checklist — always have hard cover within 1 step",
+            "Angle isolation drill — never expose to two angles simultaneously",
+            "Map walkthrough — identify all safe positions on played map",
+        ]
+    },
+    "LACK_OF_INFORMATION": {
+        "category": TaskCategory.INFORMATION_GATHERING,
+        "tasks": [
+            "Sova recon practice — use drone before every site entry",
+            "Minimap awareness drill — check minimap every 5 seconds",
+            "OODA Observe step — identify what info you had before each death",
+        ]
+    },
+    "UNSAFE_UTILITY_USAGE": {
+        "category": TaskCategory.UTILITY_SAFETY,
+        "tasks": [
+            "Utility from cover drill — only use utility from hard cover",
+            "Sova safety positioning routine — reposition after every utility use",
+            "No open-space utility checklist — if exposed, do not pull utility",
+        ]
+    },
+    "PANIC_OR_MENTAL_ERROR": {
+        "category": TaskCategory.MENTAL,
+        "tasks": [
+            "Calm deathmatch routine — no crouch-spraying, reset between duels",
+            "Breathing reset — 3 deep breaths before queue if tilted",
+            "Post-death pause drill — after dying, look at minimap before typing",
+        ]
+    },
+    "BAD_AIM_POSITIONING": {
+        "category": TaskCategory.AIM,
+        "tasks": [
+            "Crosshair placement deathmatch — head-level only, no body shots",
+            "Angle pre-aim drill — pre-aim corners before reaching them",
+            "Head-level tracking routine — 10 min range bots at head height",
+        ]
+    },
+    "BAD_MECHANICS": {
+        "category": TaskCategory.AIM,
+        "tasks": [
+            "Counter-strafe deathmatch — stop before shooting every time",
+            "Recoil control range — spray patterns for Vandal/Phantom",
+            "First bullet accuracy drill — one tap before spraying",
+        ]
+    },
+    "ISOLATED_FIGHT": {
+        "category": TaskCategory.TEAMPLAY,
+        "tasks": [
+            "Trade setup review — identify teammate position before peeking",
+            "Minimap teammate-check drill — always see where allies are before fighting",
+            "Team timing checklist — wait for teammate utility before entering",
+        ]
+    },
+    "TEAMPLAY_ERROR": {
+        "category": TaskCategory.TEAMPLAY,
+        "tasks": [
+            "Comms routine — give one info call per round minimum",
+            "Utility coordination checklist — call utility before using it",
+            "Team timing checklist — count to 3 after teammate peeks before following",
+        ]
+    },
+    "POOR_TIMING": {
+        "category": TaskCategory.OODA,
+        "tasks": [
+            "OODA Decide step drill — identify 3 options before acting",
+            "Patience drill — wait 2 seconds before peeking after hearing footsteps",
+            "Team timing checklist — only push with team, never alone",
+        ]
+    },
+}
+
+
 # Maps DeathCategory -> TacticalFocusCategory
 DEATH_TO_FOCUS = {
     DeathCategory.BAD_POSITIONING: TacticalFocusCategory.POSITIONING_DISCIPLINE,

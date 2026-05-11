@@ -5,3 +5,10 @@ from app.schemas.analysis import (
     InsightOut, WeeklyFocusOut,
     DashboardSummary, AnalyticsTrends, MapBreakdown, AgentBreakdown, DeathCategoryTotal
 )
+from app.schemas.coaching import (
+    CoachingPhaseOut, CoachingPhaseUpdate,
+    TrainingRoutineCreate, TrainingRoutineUpdate, TrainingRoutineOut,
+    TrainingTaskCreate, TrainingTaskUpdate, TrainingTaskOut,
+    WeeklyTrainingPlanCreate, WeeklyTrainingPlanUpdate, WeeklyTrainingPlanOut,
+    TacticalConceptOut, TrainingRecommendation,
+)
